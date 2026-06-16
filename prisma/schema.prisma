@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id              String   @id @default(cuid())
+  tcNo            String?
+  rollNo          String   @unique
+  admissionNo     String?
+  studentName     String
+  fatherName      String?
+  nationality     String?  @default("INDIAN")
+  religion        String?
+  community       String?
+  subcaste        String?
+  gender          String?
+  dob             String?
+  dobWords        String?
+  admissionDate   String?
+  courseAdmitted  String?
+  courseStudied   String?
+  promotionStatus String?
+  leavingDate     String?
+  issueDate       String?
+  umisId          String?
+  emisId          String?
+  ccNo            String?
+  department      String?
+  studyingDate    String?
+  character       String?  @default("GOOD")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([studentName])
+  @@index([admissionNo])
+}
+
+model CertificateLog {
+  id          String   @id @default(cuid())
+  studentName String
+  rollNo      String
+  tcNo        String?
+  type        String   @default("TRANSFER_CONDUCT")
+  pdfPath     String?
+  generatedAt DateTime @default(now())
+
+  @@index([rollNo])
+  @@index([generatedAt])
+}
+
+model Settings {
+  id                String   @id @default("default")
+  collegeName       String   @default("DR.G.U.POPE COLLEGE OF ENGINEERING")
+  collegeAddress    String   @default("Pope Nagar, Sawyerpuram Thoothukudi District - 628 251")
+  approvalLine      String   @default("(Approved by AICTE, New Delhi, and Affiliated to Anna University- Chennai)")
+  certificatePrefix String   @default("TC")
+  logoPath          String   @default("/college-logo.png")
+  updatedAt         DateTime @updatedAt
+}
