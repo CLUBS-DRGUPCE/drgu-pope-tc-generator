@@ -34,10 +34,10 @@ model Student {
   studyingDate    String   @default("")
   character       String   @default("")
 
-  certificateCount Int      @default(0)
+  certificateCount Int       @default(0)
   lastGeneratedAt  DateTime?
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 
   logs CertificateLog[]
 
@@ -63,12 +63,12 @@ model CertificateLog {
 }
 
 model Settings {
-  id                String  @id @default("singleton")
-  collegeName       String  @default("DR.G.U.POPE COLLEGE OF ENGINEERING")
-  collegeAddress    String  @default("Pope Nagar, Sawyerpuram Thoothukudi District – 628 251")
-  approvalLine      String  @default("(Approved by AICTE, New Delhi, and Affiliated to Anna University- Chennai)")
-  certificatePrefix String  @default("TC")
-  logoPath          String  @default("/college-logo.png")
+  id                String   @id @default("singleton")
+  collegeName       String   @default("DR.G.U.POPE COLLEGE OF ENGINEERING")
+  collegeAddress    String   @default("Pope Nagar, Sawyerpuram Thoothukudi District – 628 251")
+  approvalLine      String   @default("(Approved by AICTE, New Delhi, and Affiliated to Anna University- Chennai)")
+  certificatePrefix String   @default("TC")
+  logoPath          String   @default("/college-logo.png")
   updatedAt         DateTime @updatedAt @default(now())
 
   @@map("settings")
